@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="오늘의 할 일과 공부 시간을 한곳에서 관리하는 나만의 뽀모도로">
+<title>나만의 뽀모도로</title>
+<style>
+:root{font-family:system-ui,-apple-system,"맑은 고딕",sans-serif;color:#233529;background:#f3f7f4;font-size:16px;--green:#26734b;--line:#dce6df}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e8b34c;outline-offset:3px}button{border:1px solid var(--line);background:white;color:inherit;border-radius:10px;padding:10px 15px}button:hover:not(:disabled){background:#eaf3ed}input,select{width:100%;min-width:0;border:1px solid #c9d7cd;border-radius:9px;background:white;padding:10px;color:inherit}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%2326734b' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}label{font-size:.875rem;display:block}label input,label select{margin-top:6px}h1,h2,p{margin:0}h1{font-size:1.7rem;letter-spacing:-1px}h2{font-size:1.1rem}small,.muted{color:#617368;font-size:.875rem}.wrap{max-width:1020px;margin:auto;padding:40px 24px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:16px}header p{margin-top:9px;color:#617368}.brand{font-size:.875rem;color:var(--green);font-weight:700;margin-bottom:10px}.date{text-align:right;font-size:.875rem;white-space:nowrap}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{padding:18px 20px;background:#e5efe8;border-radius:14px}.stat strong{font-size:1.5rem;display:block;margin-top:7px}.columns{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px}.timer-card{text-align:center}.switch{display:flex;background:#eff4f0;border-radius:12px;padding:4px;margin:20px 0}.switch button{flex:1;border:0;background:transparent}.switch button.active{background:var(--green);color:white}.clock{font-size:clamp(3.5rem,10vw,5rem);letter-spacing:-3px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.3;margin:22px 0 4px}.timer-note{min-height:44px;font-size:.875rem;color:#617368}.actions{display:flex;gap:8px;margin:20px 0}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover:not(:disabled){background:#195c39}.actions .primary{flex:1}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;border-top:1px solid var(--line);padding-top:20px}.hint{margin-top:18px;font-size:.875rem;line-height:1.6;color:#617368;text-align:left}.task-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.wide{grid-column:1/-1}.task-form .primary{grid-column:1/-1}.tasks{list-style:none;padding:0;margin:0}.task{display:flex;gap:10px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}.task input[type=checkbox]{width:20px;height:20px;margin:4px 0;accent-color:var(--green);flex-shrink:0}.task-body{flex:1;min-width:0}.task-title{display:block;overflow-wrap:anywhere;font-weight:600;line-height:1.5}.task.done .task-title{text-decoration:line-through;color:#718076}.task-meta{font-size:.8125rem;color:#617368;margin-top:5px;line-height:1.6}.task-controls{display:flex;gap:6px;margin-top:9px}.task-controls button{padding:5px 10px;font-size:.8125rem}.task.selected .task-body{border-left:3px solid var(--green);padding-left:10px}.empty{text-align:center;color:#617368;padding:30px 5px;font-size:.9rem;line-height:1.8}.report{margin-top:20px}.report-head{display:flex;justify-content:space-between;gap:10px}.chart{display:flex;align-items:flex-end;gap:12px;height:135px;margin-top:22px}.bar-col{flex:1;text-align:center;min-width:0;font-size:.8125rem;color:#617368}.bar-track{height:85px;display:flex;align-items:flex-end;justify-content:center}.bar{background:#a8cbb5;width:100%;max-width:55px;border-radius:6px 6px 0 0;min-height:3px}.bar.today{background:var(--green)}.bar-col span{display:block;margin-top:6px}.progress{height:7px;background:#eaf0ec;border-radius:5px;margin-top:14px;overflow:hidden}.progress div{height:100%;background:var(--green)}footer{text-align:center;margin-top:24px;font-size:.8125rem;color:#617368;line-height:1.8}#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#233529;color:white;border-radius:12px;padding:14px 20px;max-width:90vw;width:max-content;z-index:5;box-shadow:0 4px 20px #0002}#notice:empty{display:none}
+@media(max-width:700px){.wrap{padding:24px 16px}header{align-items:flex-start}h1{font-size:1.4rem}.date{font-size:.8125rem}.summary{gap:8px}.stat{padding:14px 10px}.stat strong{font-size:1.2rem}.stat small{font-size:.8125rem}.columns{grid-template-columns:1fr}.card{padding:20px}.clock{font-size:4.5rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <header><div><div class="brand">작은 집중이 쌓이는 곳</div><h1>나만의 뽀모도로 🌱</h1><p>오늘 할 일 하나, 지금 이 시간에 집중해요.</p></div><div id="date" class="date"></div></header>
+ <section class="summary" aria-label="오늘의 학습 요약">
+  <div class="stat"><small>오늘 공부 시간</small><strong id="total">0분</strong></div>
+  <div class="stat"><small>오늘 완료한 일</small><strong id="completed">0개</strong></div>
+  <div class="stat"><small>연속 공부</small><strong id="streak">0일</strong></div>
+ </section>
+ <div class="columns">
+  <section class="card timer-card" aria-label="집중 타이머">
+   <h2>지금은 집중할 시간</h2>
+   <div class="switch"><button id="focus" class="active" type="button">집중</button><button id="break" type="button">휴식</button></div>
+   <label for="selected">함께할 할 일</label><select id="selected"><option value="">할 일 없이 자유 공부</option></select>
+   <div id="clock" class="clock" role="timer" aria-label="남은 시간">50:00</div>
+   <p id="timerNote" class="timer-note">준비되면 공부를 시작해 보세요.</p>
+   <div class="actions"><button id="start" class="primary">공부 시작</button><button id="reset">초기화</button></div>
+   <div class="settings"><label>집중 시간 (분)<input id="focusMin" type="number" min="1" max="180" value="50"></label><label>휴식 시간 (분)<input id="breakMin" type="number" min="1" max="60" value="10"></label></div>
+   <p class="hint">집중 중 다른 화면으로 이동하면 이탈 횟수를 기록하고 돌아왔을 때 알려드려요. 웹사이트에서는 다른 앱 차단이나 알림 무음 설정은 할 수 없어요.</p>
+  </section>
+  <section class="card"><h2>오늘의 할 일</h2><form id="taskForm" class="task-form">
+   <label>과목<input id="subject" placeholder="예: 수학" maxlength="20" required></label><label>우선순위<select id="priority"><option>보통</option><option>높음</option><option>낮음</option></select></label>
+   <label class="wide">할 일<input id="taskTitle" placeholder="예: 문제집 20~25쪽 풀기" maxlength="100" required></label>
+   <label class="wide">예상 시간 (분)<input id="estimate" type="number" min="1" max="600" value="50" required></label>
+   <button class="primary" type="submit">+ 할 일 추가</button>
+  </form><ul id="tasks" class="tasks"></ul><div class="progress" aria-hidden="true"><div id="progress"></div></div><p id="achievement" class="hint"></p></section>
+ </div>
+ <section class="card report"><div class="report-head"><h2>이번 주의 작은 성취</h2><span id="weeklyTotal" class="muted"></span></div><div id="chart" class="chart" aria-label="최근 7일 공부 시간"></div><p id="reward" class="hint"></p></section>
+ <footer>기록은 이 기기의 브라우저에 저장돼요. 브라우저 데이터를 지우면 기록도 삭제돼요.<br>최서윤의 공부 플래너 · 설치 없이, 나의 속도로</footer>
+</main>
+<div id="notice" role="status" aria-live="polite"></div>
+<script>
+// 서버나 외부 라이브러리 없이 localStorage에 저장합니다.
+const $ = id => document.getElementById(id);
+const KEY = 'seoyun-pomodoro-v1';
+const dayKey = (time = Date.now()) => { const d = new Date(time); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const fresh = () => ({tasks:[],days:{},focus:50,break:10,selected:'',timer:{mode:'focus',remaining:3000000,running:false,last:0,end:0}});
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY)) || fresh(); if(!Array.isArray(state.tasks) || !state.days || !state.timer) state = fresh(); } catch { state = fresh(); }
+let storageWarning = false, noticeTimeout, leftDuringFocus = false;
+function notify(message){ $('notice').textContent=message; clearTimeout(noticeTimeout); noticeTimeout=setTimeout(()=>$('notice').textContent='',6500); }
+function save(){ try {localStorage.setItem(KEY,JSON.stringify(state));}catch{if(!storageWarning){storageWarning=true;notify('저장 공간을 사용할 수 없어 이번 기록은 저장되지 않을 수 있어요.');}} }
+function day(key = dayKey()){ return state.days[key] ||= {ms:0,exits:0}; }
+function duration(ms){const minutes=Math.floor(ms/60000);return minutes>=60?`${Math.floor(minutes/60)}시간 ${minutes%60}분`:`${minutes}분`;}
+function taskById(id){return state.tasks.find(task=>task.id===id);}
+// 실제 경과 시간을 계산하므로 백그라운드에서 타이머 호출이 늦어져도 맞습니다.
+function sync(now = Date.now()){
+ const timer=state.timer;if(!timer.running)return;
+ const until=Math.min(now,timer.end);
+ if(until>timer.last && timer.mode==='focus'){
+  let cursor=timer.last; const task=taskById(state.selected);
+  while(cursor<until){const next=new Date(cursor);next.setHours(24,0,0,0);const stop=Math.min(until,next.getTime());day(dayKey(cursor)).ms+=stop-cursor;if(task)task.ms+=stop-cursor;cursor=stop;}
+ }
+ timer.last=Math.max(timer.last,until);timer.remaining=Math.max(0,timer.end-now);
+ if(timer.remaining===0){timer.running=false;notify(timer.mode==='focus'?'집중 완료! 수고했어요. 휴식 모드를 눌러 쉬어가세요.':'휴식이 끝났어요. 다음 공부를 시작해 볼까요?');renderTasks();}
+ save();
+}
+function paintTimer(){
+ const t=state.timer, seconds=Math.ceil(t.remaining/1000);
+ $('clock').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
+ document.title=`${$('clock').textContent} · ${t.mode==='focus'?'집중':'휴식'} | 나만의 뽀모도로`;
+ $('start').textContent=t.running?'일시정지':t.remaining===0?'다시 시작':t.mode==='focus'?'공부 시작':'휴식 시작';
+ $('selected').disabled=t.running; $('focusMin').disabled=t.running; $('breakMin').disabled=t.running;
+ for(const mode of ['focus','break']){$(mode).classList.toggle('active',t.mode===mode);$(mode).setAttribute('aria-pressed',String(t.mode===mode));}
+ const task=taskById(state.selected);
+ $('timerNote').textContent=t.running?(t.mode==='break'?'잠깐 쉬어도 괜찮아요.':`${task?task.subject+' · '+task.title:'자유 공부'}에 집중 중`):t.remaining===0?'완료했어요! 다음 시간을 준비해요.':'준비되면 시작해 보세요.';
+}
+function renderStats(){
+ const today=dayKey();$('date').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
+ $('total').textContent=duration(day().ms);
+ $('completed').textContent=state.tasks.filter(t=>t.done && t.completedAt===today).length+'개';
+ let streak=0, d=new Date();if(!day().ms)d.setDate(d.getDate()-1);
+ while(state.days[dayKey(d.getTime())]?.ms>0){streak++;d.setDate(d.getDate()-1);}
+ $('streak').textContent=streak+'일';
+ const days=[];for(let i=6;i>=0;i--){const date=new Date();date.setDate(date.getDate()-i);days.push({date,key:dayKey(date.getTime()),ms:state.days[dayKey(date.getTime())]?.ms||0});}
+ const max=Math.max(60000,...days.map(d=>d.ms));$('chart').replaceChildren();
+ for(const entry of days){const col=document.createElement('div');col.className='bar-col';const value=document.createElement('span');value.textContent=Math.floor(entry.ms/60000)+'분';const track=document.createElement('div');track.className='bar-track';const bar=document.createElement('div');bar.className='bar'+(entry.key===today?' today':'');bar.style.height=Math.max(3,entry.ms/max*85)+'px';track.append(bar);const label=document.createElement('span');label.textContent=entry.date.toLocaleDateString('ko-KR',{weekday:'short'});col.title=entry.key+' · '+duration(entry.ms);col.append(value,track,label);$('chart').append(col);}
+ $('weeklyTotal').textContent='최근 7일 · '+duration(days.reduce((n,d)=>n+d.ms,0));
+ $('reward').textContent=`오늘 화면 이탈 ${day().exits}회 · ${day().ms>=3600000?'🏅 1시간 집중 배지 달성!':day().ms>0?'🌱 첫 집중을 시작했어요. 1시간 공부하면 배지를 받아요.':'오늘의 첫 집중으로 새싹을 키워보세요.'}`;
+}
+function renderTasks(){
+ $('tasks').replaceChildren();$('selected').replaceChildren(new Option('할 일 없이 자유 공부',''));
+ for(const task of state.tasks){if(!task.done || task.id===state.selected)$('selected').add(new Option(`${task.subject} · ${task.title}`,task.id));}
+ $('selected').value=state.selected;
+ if(!state.tasks.length){const empty=document.createElement('li');empty.className='empty';empty.textContent='아직 등록한 할 일이 없어요.\n작은 목표 하나부터 적어 보세요.';$('tasks').append(empty);}
+ for(const task of state.tasks){
+  const li=document.createElement('li');li.className='task'+(task.done?' done':'')+(task.id===state.selected?' selected':'');
+  const check=document.createElement('input');check.type='checkbox';check.checked=task.done;check.setAttribute('aria-label',task.title+' 완료');
+  check.onchange=()=>{sync();if(state.timer.running && state.selected===task.id){state.timer.running=false;notify('할 일을 변경해 타이머를 일시정지했어요.');}task.done=check.checked;task.completedAt=task.done?dayKey():null;if(task.done && state.selected===task.id)state.selected='';save();render();};
+  const body=document.createElement('div');body.className='task-body';const title=document.createElement('span');title.className='task-title';title.textContent=task.title;
+  const meta=document.createElement('div');meta.className='task-meta';meta.textContent=`${task.subject} · ${task.priority} · 예상 ${task.estimate}분 · 공부 ${duration(task.ms)}`;
+  const controls=document.createElement('div');controls.className='task-controls';const choose=document.createElement('button');choose.textContent=task.id===state.selected?'선택됨':'집중하기';choose.disabled=task.done||state.timer.running;choose.onclick=()=>{state.selected=task.id;save();render();};
+  const remove=document.createElement('button');remove.textContent='삭제';remove.setAttribute('aria-label',task.title+' 삭제');remove.onclick=()=>{sync();if(state.selected===task.id){state.timer.running=false;state.selected='';}state.tasks=state.tasks.filter(t=>t.id!==task.id);save();render();};controls.append(choose,remove);body.append(title,meta,controls);li.append(check,body);$('tasks').append(li);
+ }
+ const done=state.tasks.filter(t=>t.done).length,total=state.tasks.length;
+ $('progress').style.width=(total?done/total*100:0)+'%';$('achievement').textContent=`등록한 할 일 ${total}개 중 ${done}개 완료 · 달성률 ${total?Math.round(done/total*100):0}%`;
+}
+function render(){renderTasks();paintTimer();renderStats();}
+$('taskForm').onsubmit=event=>{event.preventDefault();const subject=$('subject').value.trim(),title=$('taskTitle').value.trim();if(!subject||!title){notify('과목과 할 일을 입력해 주세요.');return;}state.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),subject,title,priority:$('priority').value,estimate:Number($('estimate').value),ms:0,done:false,completedAt:null});$('taskTitle').value='';save();render();$('taskTitle').focus();};
+$('selected').onchange=()=>{state.selected=$('selected').value;save();render();};
+$('start').onclick=()=>{sync();const t=state.timer;if(t.running){t.running=false;}else{if(!t.remaining)t.remaining=state[t.mode]*60000;t.running=true;t.last=Date.now();t.end=t.last+t.remaining;}save();render();};
+$('reset').onclick=()=>{sync();state.timer.running=false;state.timer.remaining=state[state.timer.mode]*60000;save();render();};
+for(const mode of ['focus','break']){
+ $(mode).onclick=()=>{sync();state.timer={mode,remaining:state[mode]*60000,running:false,last:0,end:0};save();render();};
+ $(mode+'Min').value=state[mode];
+ $(mode+'Min').onchange=()=>{const input=$(mode+'Min'),value=Number(input.value);if(!Number.isInteger(value)||value<1||value>Number(input.max)){input.value=state[mode];notify(`1~${input.max}분 사이의 정수를 입력해 주세요.`);return;}sync();state[mode]=value;if(state.timer.mode===mode){state.timer.running=false;state.timer.remaining=value*60000;}save();render();};
+}
+document.addEventListener('visibilitychange',()=>{sync();if(document.hidden && state.timer.running && state.timer.mode==='focus'){day().exits++;leftDuringFocus=true;save();}else if(!document.hidden){if(leftDuringFocus){notify('지금은 집중할 시간이에요! 화면 이탈을 기록했어요.');leftDuringFocus=false;}render();}});
+window.addEventListener('pagehide',()=>{sync();save();});
+sync();render();setInterval(()=>{sync();paintTimer();renderStats();},1000);
+</script>
+</body>
+</html>
