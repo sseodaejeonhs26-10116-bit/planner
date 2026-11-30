@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="마감일로 할 일을 정리하고 뽀모도로 타이머로 집중 시간을 기록하는 공부 플래너">
+<title>나만의 뽀모도로 V2</title>
+<style>
+:root{color-scheme:light;--ink:#202640;--muted:#575f78;--paper:#f5f6fc;--line:#e3e5f1;--purple:#4d40b5;--wash:#efedff;font-family:"Pretendard",system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;min-height:42px;padding:9px 15px;font-weight:700;color:var(--ink);background:transparent}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8779ef;outline-offset:3px}button:hover:not(:disabled){filter:brightness(.94)}h1,h2,p{margin:0}h2{font-size:1.18rem;letter-spacing:-.035em}small,.muted{font-size:.875rem;color:var(--muted)}[hidden]{display:none!important}.shell{width:min(1080px,calc(100% - 48px));margin-inline:auto}.top{background:#fff;border-bottom:1px solid var(--line)}.top-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:8px}.brand{display:flex;align-items:center;gap:9px;font-weight:800}.brand small{font-size:.75rem;background:var(--wash);color:var(--purple);padding:3px 7px;border-radius:6px}.mark{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:var(--purple);color:white;font-size:24px;line-height:1}.quiet{color:var(--muted);background:#f3f3fa}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:34px 0 19px}.date{color:var(--purple);font-size:.9rem;font-weight:750}h1{font-size:clamp(1.7rem,4.3vw,2.6rem);line-height:1.1;letter-spacing:-.06em;margin-top:8px}.primary{background:var(--purple);color:white}.outline{box-shadow:inset 0 0 0 1px var(--line);background:#fff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.stat{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 20px}.stat>span{font-size:.875rem;color:var(--muted);font-weight:650}.stat strong{font-size:1.48rem;font-variant-numeric:tabular-nums;letter-spacing:-.045em}.stat progress{width:100%;height:6px;border:0;border-radius:6px;overflow:hidden;margin-top:4px;appearance:none;background:var(--wash);color:var(--purple)}progress::-webkit-progress-bar{background:var(--wash)}progress::-webkit-progress-value{background:var(--purple);border-radius:6px}progress::-moz-progress-bar{background:var(--purple)}.grid{display:grid;grid-template-columns:minmax(280px, .88fr) minmax(0,1.12fr);gap:16px;align-items:stretch}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;min-width:0}.card-heading{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:16px}.seg{display:flex;gap:4px;padding:4px;background:#f1f1fa;border-radius:13px}.seg button{flex:1;font-size:.9rem;color:var(--muted);min-height:36px;padding:6px 8px}.seg button[aria-pressed=true]{background:#fff;color:var(--purple);box-shadow:0 1px 4px #28205c18}.dial{--angle:0deg;position:relative;display:grid;place-items:center;background:conic-gradient(var(--purple) var(--angle),#e8e5fb 0deg);width:200px;aspect-ratio:1;border-radius:50%;margin:22px auto 18px}.dial-content{position:absolute;inset:9px;border-radius:50%;background:#faf9ff;display:grid;align-content:center;text-align:center}.dial span{color:var(--purple);font-weight:700;font-size:.875rem}.dial [role=timer]{font-size:2.8rem;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.065em;line-height:1.15;margin-top:4px}.timer-controls{display:flex;gap:8px}.timer-controls .primary{flex:1}.timer-task{display:block;margin-top:14px}.filters{margin-bottom:9px}.tasks{list-style:none;padding:0;margin:0}.task{padding:12px 0;display:flex;align-items:flex-start;gap:9px;border-bottom:1px solid var(--line)}.task-body{flex:1;min-width:0;padding-top:2px}.task-title{display:block;overflow-wrap:anywhere}.task.done .task-title{text-decoration:line-through;color:var(--muted)}.task-meta{font-size:.875rem;color:var(--muted);line-height:1.55;margin-top:4px;overflow-wrap:anywhere}.task-actions{display:flex;gap:4px;flex-wrap:wrap}.task-actions button{padding:3px 7px;min-height:32px;font-size:.875rem}.task .check{width:19px;height:19px;margin:4px 0 0;accent-color:var(--purple);flex:0 0 19px}.task.is-selected{background:#faf9ff}.overdue{color:#a12b45;font-weight:750}.empty{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;padding:20px 4px;color:var(--muted)}.empty strong{color:var(--ink)}.empty p{font-size:.9rem}.empty-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:15px;background:var(--wash);color:var(--purple);font-weight:800;font-size:1.45rem}.report{margin-top:16px}.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin:8px 0 15px}.bar-col{display:grid;grid-template-rows:auto 66px auto;gap:6px;text-align:center;justify-items:center;min-width:0;font-size:.875rem;color:var(--muted)}.bar-track{height:100%;display:flex;align-items:end;width:min(100%,42px)}.bar{width:100%;background:#b9b0fa;border-radius:6px 6px 3px 3px}.bar.today{background:var(--purple)}footer{text-align:center;font-size:.875rem;color:var(--muted);padding:20px 0 28px}dialog{border:1px solid var(--line);border-radius:20px;width:min(460px,calc(100% - 26px));padding:22px;color:var(--ink);box-shadow:0 16px 65px #19153530}dialog::backdrop{background:#201a4769}label{font-size:.875rem;font-weight:650;color:var(--muted);min-width:0}label>input:not(.check),select{display:block;border:1px solid #cfd2e3;border-radius:10px;width:100%;min-width:0;min-height:42px;margin-top:5px;padding:8px 10px;font-size:1rem;color:var(--ink);background-color:white}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:29px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.settings-note{margin-top:13px;line-height:1.5}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:#262047;color:#fff;font-size:.9rem;box-shadow:0 5px 24px #19153540}.toast button{color:#fff;background:#524880}
+@media(max-width:700px){.shell{width:calc(100% - 28px)}.intro{margin-top:24px}.stats{gap:6px}.stat{padding:12px 8px}.stat strong{font-size:1.26rem}.stat small{font-size:.8rem}.grid{grid-template-columns:1fr;gap:12px}.card{padding:16px}.dial{margin-top:16px;width:176px}.task-actions{max-width:100px}.chart{gap:4px}.bar-col{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell top-inner"><span class="brand"><span aria-hidden="true" class="mark">◴</span> 나만의 뽀모도로 <small>V2</small></span><button id="open-settings" class="quiet">⚙ 설정</button></div></header>
+<main class="shell">
+  <div class="intro"><div><p class="date" id="today"></p><h1>오늘의 공부</h1></div><button class="primary" id="add-task">＋ 할 일 추가</button></div>
+  <section class="stats" aria-label="오늘의 공부 요약">
+    <div class="stat"><span>오늘 집중</span><strong id="studied">0분</strong><small id="goal-label"></small><progress id="goal-progress" aria-label="오늘 집중 목표"></progress></div>
+    <div class="stat"><span>오늘 마감 할 일</span><strong id="done-count">0 / 0</strong><small id="done-note"></small></div>
+    <div class="stat"><span>연속 공부</span><strong id="streak">0일</strong><small id="streak-note"></small></div>
+  </section>
+  <div class="grid">
+    <section class="card timer" aria-labelledby="timer-heading">
+      <div class="card-heading"><h2 id="timer-heading">집중 타이머</h2></div>
+      <div class="seg" aria-label="타이머 모드"><button id="focus" aria-pressed="true">집중</button><button id="rest" aria-pressed="false">휴식</button></div>
+      <div class="dial" id="dial"><div class="dial-content"><span id="timer-label">집중할 시간</span><div id="clock" role="timer" aria-label="남은 시간">50:00</div></div></div>
+      <div class="timer-controls"><button id="toggle" class="primary">집중 시작</button><button id="reset" class="outline">초기화</button></div>
+      <label class="timer-task">연결할 할 일<select id="selected"><option value="">자유 공부</option></select></label>
+    </section>
+    <section class="card task-card" aria-labelledby="task-heading">
+      <div class="card-heading"><h2 id="task-heading">할 일</h2><span id="task-count" class="muted"></span></div>
+      <div class="seg filters" aria-label="마감일 필터"><button data-filter="today" aria-pressed="true">오늘</button><button data-filter="upcoming" aria-pressed="false">예정</button><button data-filter="all" aria-pressed="false">전체</button></div>
+      <ul id="tasks" class="tasks"></ul>
+      <div id="empty" class="empty"><div class="empty-icon" aria-hidden="true">✓</div><strong id="empty-title"></strong><p id="empty-sub"></p></div>
+    </section>
+  </div>
+  <section class="card report" aria-labelledby="report-heading">
+    <div class="card-heading"><h2 id="report-heading">최근 7일 집중 기록</h2><span id="week-total" class="muted"></span></div>
+    <div id="chart" class="chart"></div><p id="away" class="muted"></p>
+  </section>
+  <footer>공부 기록은 이 브라우저에 저장돼요.</footer>
+</main>
+<dialog id="task-dialog" aria-labelledby="form-heading">
+  <form id="task-form">
+    <div class="card-heading"><h2 id="form-heading">할 일 추가</h2><button type="button" class="quiet" data-close aria-label="닫기">✕</button></div>
+    <label>할 일<input id="task-title" required maxlength="100" placeholder="예: 수학 문제집 3쪽 풀기" autofocus></label>
+    <div class="field-grid"><label>과목<input id="subject" required maxlength="20" placeholder="예: 수학"></label><label>마감일<input id="due" type="date" required></label><label>우선순위<select id="priority"><option>보통</option><option>높음</option><option>낮음</option></select></label><label>예상 시간 (분)<input id="estimate" type="number" min="1" max="600" required></label></div>
+    <div class="dialog-actions"><button type="button" class="outline" data-close>취소</button><button type="submit" class="primary">저장</button></div>
+  </form>
+</dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-heading">
+  <form id="settings-form"><div class="card-heading"><h2 id="settings-heading">공부 설정</h2><button type="button" class="quiet" data-close aria-label="닫기">✕</button></div>
+    <div class="field-grid"><label>집중 시간 (분)<input id="focus-min" type="number" min="1" max="180" required></label><label>휴식 시간 (분)<input id="rest-min" type="number" min="1" max="60" required></label><label>하루 집중 목표 (분)<input id="goal-min" type="number" min="1" max="1440" required></label></div>
+    <p class="muted settings-note">타이머가 시작된 상태에서 바꾼 시간은 다음 회차부터 적용돼요.</p>
+    <div class="dialog-actions"><button type="button" class="outline" data-close>취소</button><button type="submit" class="primary">저장</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" hidden><span id="notice" role="status"></span><button id="undo" hidden>실행 취소</button></div>
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const key = 'seoyun-pomodoro-v2';
+const minute = 60000;
+const dayFormat = new Intl.DateTimeFormat('ko-KR', {month: 'long', day: 'numeric', weekday: 'long'});
+const shortDay = new Intl.DateTimeFormat('ko-KR', {month: 'numeric', day: 'numeric'});
+
+function dayKey(time = Date.now()) {
+  const date = new Date(time);
+  const pad = value => String(value).padStart(2, '0');
+  return [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
+}
+
+function dateDistance(offset) {
+  const date = new Date();
+  date.setDate(date.getDate() + offset);
+  return date;
+}
+
+function newTimer(mode, minutes) {
+  return {mode, total: minutes * minute, remaining: minutes * minute, end: 0, last: 0};
+}
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved?.timer && saved.settings && Array.isArray(saved.tasks) && saved.days) return saved;
+  } catch {
+    // A fresh planner can still run when storage is unavailable.
+  }
+  return {settings: {focus: 50, rest: 10, goal: 60}, timer: newTimer('focus', 50), tasks: [], days: {}, selected: ''};
+}
+
+let state = load();
+let activeFilter = 'today';
+let editing = null;
+let lastDate;
+let lastStats;
+let toastTimeout;
+let storageWarned = false;
+
+function notify(message, undo) {
+  clearTimeout(toastTimeout);
+  $('toast').hidden = false;
+  $('notice').textContent = message;
+  $('undo').hidden = !undo;
+  $('undo').onclick = undo ? () => {
+    undo();
+    notify('삭제를 취소했어요.');
+  } : null;
+  toastTimeout = setTimeout(() => {
+    $('toast').hidden = true;
+    $('undo').onclick = null;
+  }, undo ? 9000 : 4200);
+}
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    if (!storageWarned) {
+      storageWarned = true;
+      notify('저장 공간을 사용할 수 없어 새로고침하면 기록이 사라질 수 있어요.');
+    }
+  }
+}
+
+const day = date => state.days[date] ??= {ms: 0, exits: 0};
+const selectedTask = () => state.tasks.find(task => task.id === state.selected);
+
+function duration(ms) {
+  const minutes = Math.floor(ms / minute);
+  if (ms > 0 && minutes === 0) return '1분 미만';
+  if (minutes < 60) return `${minutes}분`;
+  return `${Math.floor(minutes / 60)}시간 ${minutes % 60}분`;
+}
+
+function recordFocus(start, end) {
+  const task = selectedTask();
+  if (task) task.ms += end - start;
+  while (start < end) {
+    const midnight = new Date(start);
+    midnight.setHours(24, 0, 0, 0);
+    const stop = Math.min(end, +midnight);
+    day(dayKey(start)).ms += stop - start;
+    start = stop;
+  }
+}
+
+function sync(now = Date.now()) {
+  const timer = state.timer;
+  if (!timer.end) return false;
+  const stop = Math.min(now, timer.end);
+  if (stop <= timer.last) return false;
+  if (timer.mode === 'focus') recordFocus(timer.last, stop);
+  timer.last = stop;
+  timer.remaining = Math.max(0, timer.end - stop);
+  if (!timer.remaining) {
+    timer.end = 0;
+    notify(timer.mode === 'focus' ? '집중 시간이 끝났어요. 휴식을 시작할 수 있어요.' : '휴식이 끝났어요. 다음 집중을 시작할 수 있어요.');
+  }
+  save();
+  return !timer.remaining;
+}
+
+function renderTimer() {
+  const {mode, remaining, end, total} = state.timer;
+  const seconds = Math.ceil(remaining / 1000);
+  const clock = [Math.floor(seconds / 60), seconds % 60].map(value => String(value).padStart(2, '0')).join(':');
+  const modeName = mode === 'focus' ? '집중' : '휴식';
+  $('clock').textContent = clock;
+  $('dial').style.setProperty('--angle', `${360 * (1 - remaining / total)}deg`);
+  $('timer-label').textContent = !remaining ? `${modeName} 완료` : end ? `${modeName} 중` : remaining < total ? '일시정지됨' : `${modeName}할 시간`;
+  $('toggle').textContent = end ? '일시정지' : !remaining ? (mode === 'focus' ? '휴식 시작' : '집중 시작') : remaining < total ? '계속하기' : `${modeName} 시작`;
+  $('selected').disabled = Boolean(end) || mode === 'rest';
+  for (const name of ['focus', 'rest']) $(name).setAttribute('aria-pressed', name === mode);
+  document.title = end ? `${clock} · ${modeName} | 나만의 뽀모도로 V2` : '나만의 뽀모도로 V2';
+}
+
+function renderStats() {
+  const today = dayKey();
+  const current = state.days[today] ?? {ms: 0, exits: 0};
+  const dueToday = state.tasks.filter(task => task.due === today);
+  const done = dueToday.filter(task => task.done).length;
+  let offset = current.ms ? 0 : -1;
+  const start = offset;
+  while (state.days[dayKey(+dateDistance(offset))]?.ms > 0) offset--;
+  const streak = start - offset;
+  const goal = state.settings.goal;
+  const week = Array.from({length: 7}, (_, i) => {
+    const date = dateDistance(i - 6);
+    return {date, ms: state.days[dayKey(+date)]?.ms ?? 0};
+  });
+  $('today').textContent = dayFormat.format(new Date());
+  $('studied').textContent = duration(current.ms);
+  $('goal-label').textContent = current.ms >= goal * minute ? `목표 ${goal}분 달성` : `목표 ${goal}분`;
+  $('goal-progress').max = goal * minute;
+  $('goal-progress').value = Math.min(current.ms, goal * minute);
+  $('done-count').textContent = `${done} / ${dueToday.length}`;
+  $('done-note').textContent = dueToday.length ? `완료율 ${Math.round(done / dueToday.length * 100)}%` : '오늘 마감 없음';
+  $('streak').textContent = `${streak}일`;
+  $('streak-note').textContent = current.ms ? '오늘 기록 포함' : streak ? '어제까지의 기록' : '집중 시간 기준';
+  $('week-total').textContent = `합계 ${duration(week.reduce((total, entry) => total + entry.ms, 0))}`;
+  $('away').textContent = `오늘 집중 중 화면 이탈 ${current.exits}회${storageWarned ? ' · 브라우저 저장 불가' : ''}`;
+  const peak = Math.max(minute, ...week.map(entry => entry.ms));
+  $('chart').replaceChildren(...week.map(({date, ms}, i) => {
+    const col = element('div', 'bar-col');
+    const track = element('div', 'bar-track');
+    const bar = element('div', i === 6 ? 'bar today' : 'bar');
+    bar.style.height = `${Math.max(4, ms / peak * 100)}%`;
+    bar.setAttribute('aria-hidden', 'true');
+    track.append(bar);
+    col.append(element('span', '', ms < minute && ms > 0 ? '<1분' : `${Math.floor(ms / minute)}분`), track, element('span', '', i === 6 ? '오늘' : shortDay.format(date)));
+    return col;
+  }));
+}
+
+function element(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function action(text, name, callback) {
+  const button = element('button', 'quiet', text);
+  button.setAttribute('aria-label', `${name} ${text}`);
+  button.onclick = callback;
+  return button;
+}
+
+function renderTasks() {
+  const today = dayKey();
+  const order = {높음: 0, 보통: 1, 낮음: 2};
+  const tasks = state.tasks.filter(task => {
+    if (activeFilter === 'today') return task.due === today || (task.due < today && !task.done);
+    if (activeFilter === 'upcoming') return task.due > today;
+    return true;
+  }).sort((a, b) => Number(a.done) - Number(b.done) || a.due.localeCompare(b.due) || order[a.priority] - order[b.priority]);
+
+  $('task-count').textContent = `${tasks.length}개`;
+  for (const filter of document.querySelectorAll('[data-filter]')) {
+    filter.setAttribute('aria-pressed', filter.dataset.filter === activeFilter);
+  }
+  $('selected').replaceChildren(new Option('자유 공부', ''), ...state.tasks.filter(task => !task.done).map(task => new Option(`${task.subject} · ${task.title}`, task.id)));
+  $('selected').value = state.selected;
+
+  $('empty').hidden = tasks.length > 0;
+  $('empty-title').textContent = {today: '오늘 할 일이 없어요', upcoming: '예정된 할 일이 없어요', all: '등록한 할 일이 없어요'}[activeFilter];
+  $('empty-sub').textContent = '할 일을 추가하고 마감일을 정해 보세요.';
+  $('tasks').replaceChildren(...tasks.map(task => {
+    const row = element('li', 'task');
+    row.classList.toggle('done', task.done);
+    row.classList.toggle('is-selected', task.id === state.selected);
+    const check = element('input', 'check');
+    check.type = 'checkbox';
+    check.checked = task.done;
+    check.setAttribute('aria-label', `${task.title} 완료`);
+    check.onchange = () => {
+      sync();
+      task.done = check.checked;
+      if (task.done && task.id === state.selected) clearSelection();
+      save();
+      render();
+      document.getElementById(`check-${task.id}`)?.focus();
+    };
+    check.id = `check-${task.id}`;
+    const body = element('div', 'task-body');
+    const meta = element('div', 'task-meta');
+    meta.append(`${task.subject} · ${task.priority} · `);
+    if (task.due < today && !task.done) meta.append(element('span', 'overdue', '기한 지남 · '));
+    meta.append(`${task.due.slice(5).replace('-', '/')} 마감 · 집중 ${duration(task.ms)} / ${task.estimate}분`);
+    body.append(element('strong', 'task-title', task.title), meta);
+    const controls = element('div', 'task-actions');
+    controls.append(action('수정', task.title, () => openTask(task)), action('삭제', task.title, () => removeTask(task)));
+    row.append(check, body, controls);
+    return row;
+  }));
+}
+
+function clearSelection() {
+  if (state.timer.mode === 'focus') state.timer.end = 0;
+  state.selected = '';
+}
+
+function removeTask(task) {
+  sync();
+  const index = state.tasks.indexOf(task);
+  state.tasks.splice(index, 1);
+  if (task.id === state.selected) clearSelection();
+  save();
+  render();
+  notify('할 일을 삭제했어요.', () => {
+    state.tasks.splice(index, 0, task);
+    save();
+    render();
+  });
+}
+
+function render() {
+  lastDate = dayKey();
+  renderTimer();
+  renderTasks();
+  renderStats();
+}
+
+function openTask(task) {
+  editing = task?.id ?? null;
+  $('form-heading').textContent = task ? '할 일 수정' : '할 일 추가';
+  $('task-title').value = task?.title ?? '';
+  $('subject').value = task?.subject ?? '';
+  $('due').value = task?.due ?? dayKey();
+  $('priority').value = task?.priority ?? '보통';
+  $('estimate').value = task?.estimate ?? state.settings.focus;
+  $('task-dialog').showModal();
+  $('task-title').focus();
+}
+
+$('add-task').onclick = () => openTask();
+$('task-form').onsubmit = event => {
+  event.preventDefault();
+  const title = $('task-title').value.trim();
+  const subject = $('subject').value.trim();
+  if (!title || !subject) {
+    const input = $(title ? 'subject' : 'task-title');
+    input.setCustomValidity('공백 외의 글자를 입력해 주세요.');
+    input.reportValidity();
+    return;
+  }
+  const data = {title, subject, due: $('due').value, priority: $('priority').value, estimate: Number($('estimate').value)};
+  const task = state.tasks.find(item => item.id === editing);
+  if (task) Object.assign(task, data);
+  else state.tasks.push({...data, id: crypto.randomUUID(), ms: 0, done: false});
+  activeFilter = data.due === dayKey() || (data.due < dayKey() && !task?.done) ? 'today' : data.due > dayKey() ? 'upcoming' : 'all';
+  save();
+  $('task-dialog').close();
+  render();
+  notify(task ? '할 일을 수정했어요.' : '할 일을 추가했어요.');
+};
+
+for (const input of [$('subject'), $('task-title')]) input.oninput = () => input.setCustomValidity('');
+for (const close of document.querySelectorAll('[data-close]')) close.onclick = () => close.closest('dialog').close();
+for (const filter of document.querySelectorAll('[data-filter]')) filter.onclick = () => {
+  activeFilter = filter.dataset.filter;
+  renderTasks();
+};
+
+$('open-settings').onclick = () => {
+  for (const name of ['focus', 'rest', 'goal']) $(`${name}-min`).value = state.settings[name];
+  $('settings-dialog').showModal();
+};
+$('settings-form').onsubmit = event => {
+  event.preventDefault();
+  sync();
+  for (const name of ['focus', 'rest', 'goal']) state.settings[name] = Number($(`${name}-min`).value);
+  const timer = state.timer;
+  if (!timer.end && timer.remaining === timer.total) state.timer = newTimer(timer.mode, state.settings[timer.mode]);
+  save();
+  $('settings-dialog').close();
+  render();
+  notify('설정을 저장했어요.');
+};
+$('selected').onchange = () => {
+  state.selected = $('selected').value;
+  save();
+  renderTasks();
+};
+for (const mode of ['focus', 'rest']) $(mode).onclick = () => {
+  sync();
+  if (mode === state.timer.mode) return;
+  const {remaining, total, end} = state.timer;
+  if ((end || (remaining > 0 && remaining < total)) && !confirm('진행 중인 타이머를 끝내고 모드를 바꿀까요?')) return;
+  state.timer = newTimer(mode, state.settings[mode]);
+  save();
+  render();
+};
+$('toggle').onclick = () => {
+  sync();
+  let timer = state.timer;
+  if (timer.end) {
+    timer.end = 0;
+  } else {
+    if (!timer.remaining) {
+      const mode = timer.mode === 'focus' ? 'rest' : 'focus';
+      timer = state.timer = newTimer(mode, state.settings[mode]);
+    }
+    timer.last = Date.now();
+    timer.end = timer.last + timer.remaining;
+  }
+  save();
+  render();
+};
+$('reset').onclick = () => {
+  sync();
+  const mode = state.timer.mode;
+  state.timer = newTimer(mode, state.settings[mode]);
+  save();
+  render();
+};
+
+document.addEventListener('visibilitychange', () => {
+  sync();
+  if (document.hidden && state.timer.end && state.timer.mode === 'focus') {
+    day(dayKey()).exits++;
+    save();
+  }
+  if (!document.hidden) render();
+});
+window.addEventListener('pagehide', () => sync());
+window.addEventListener('storage', event => {
+  if (event.key === key) {
+    state = load();
+    render();
+  }
+});
+
+sync();
+render();
+setInterval(() => {
+  if (sync() || lastDate !== dayKey()) render();
+  else if (state.timer.end) {
+    renderTimer();
+    const elapsedMinutes = Math.floor((state.days[lastDate]?.ms ?? 0) / minute);
+    if (lastStats !== elapsedMinutes) {
+      lastStats = elapsedMinutes;
+      renderStats();
+    }
+  }
+}, 1000);
+</script>
+</body>
+</html>
